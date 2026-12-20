@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mian Wu</title>
+    <meta name="description" content="Mian Wu studies how pretraining shapes what language and embodied agents learn from feedback, exploration, and demonstrations.">
     <link rel="icon" type="image/jpeg" href="favicon.jpg">
     <style>
         * {
@@ -14,87 +15,69 @@
 
         body {
             font-family: Georgia, 'Times New Roman', serif;
-            line-height: 1.7;
+            font-size: 16px;
+            line-height: 1.65;
             color: #e8d7d0;
-            background-color: #3d1e1e;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 80px 60px;
-            font-size: 15px;
+            background: #3d1e1e;
+            max-width: 1136px;
+            margin: auto;
+            padding: 64px 56px 48px;
         }
 
         a {
-            color: #e8d7d0;
-            text-decoration: underline;
-            transition: opacity 0.2s;
+            color: inherit;
+            text-decoration-color: #b18b78;
+            text-underline-offset: 0.2em;
         }
 
-        a:hover {
-            opacity: 0.7;
+        a:hover, .filter-btn:hover {
+            color: #ffdaab;
+            text-decoration-color: currentColor;
         }
 
-        /* Header Section */
+        :focus-visible {
+            outline: 2px solid #f1d3a9;
+            outline-offset: 5px;
+        }
+
         .header {
             display: grid;
-            grid-template-columns: 350px 1fr;
-            gap: 80px;
-            margin-bottom: 80px;
-        }
-
-        .left-column {
-            position: sticky;
-            top: 80px;
-            align-self: start;
+            grid-template-columns: 28% 1fr;
+            column-gap: 6.5%;
+            row-gap: 25px;
+            align-items: start;
         }
 
         .profile-photo {
+            grid-row: span 2;
+            align-self: center;
             width: 100%;
-            max-width: 300px;
             height: auto;
-            margin-bottom: 30px;
-            border: 1px solid #6b4545;
-        }
-
-        .profile-placeholder {
-            width: 100%;
-            max-width: 300px;
-            aspect-ratio: 3/4;
-            background: linear-gradient(135deg, #8b6b6b 0%, #6b4545 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #f5f0eb;
-            font-size: 64px;
-            font-weight: bold;
-            margin-bottom: 30px;
             border: 1px solid #6b4545;
         }
 
         .name {
-            font-size: 2em;
+            font-size: 3.15em;
             font-weight: normal;
-            margin-bottom: 12px;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
             color: #f5f0eb;
+            margin-bottom: 14px;
         }
 
-        .chinese-name {
-            font-size: 1.5em;
-            font-weight: normal;
-            margin-bottom: 30px;
-            color: #e8d7d0;
+        .links, .links a {
+            display: flex;
+            align-items: center;
         }
 
         .links {
-            font-size: 0.95em;
-            display: flex;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 6px 22px;
+            font-size: 0.96em;
         }
 
         .links a {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
+            gap: 7px;
             text-decoration: none;
         }
 
@@ -103,273 +86,148 @@
         }
 
         .link-icon {
-            width: 18px;
-            height: 18px;
-        }
-
-        /* Right Column */
-        .right-column {
-            padding-top: 20px;
-        }
-
-        .greeting {
-            font-size: 2em;
-            margin-bottom: 30px;
-            font-weight: normal;
-            color: #f5f0eb;
+            width: 17px;
+            height: 17px;
         }
 
         .bio {
-            font-size: 1.1em;
-            margin-bottom: 30px;
-            line-height: 1.7;
-            color: #e8d7d0;
+            font-size: 1.08em;
+        }
+
+        .bio p + p {
+            margin-top: 16px;
+        }
+
+        .bio a, .pub-authors strong {
+            white-space: nowrap;
+        }
+
+        .bio .lead {
+            font-size: 1.43em;
+            line-height: 1.3;
+            color: #f1d3a9;
+            text-wrap: balance;
         }
 
         .bio strong {
-            font-weight: 600;
             color: #f5f0eb;
         }
 
-        /* Section */
         .section {
-            margin-top: 80px;
+            margin-top: 56px;
         }
 
         .section-title {
-            font-size: 1.8em;
+            font-size: 1.85em;
             font-weight: normal;
-            margin-bottom: 30px;
+            line-height: 1.2;
+            margin-bottom: 22px;
             color: #f5f0eb;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
         }
 
         .section-title::before {
             content: '';
-            display: inline-block;
-            width: 6px;
-            height: 1.2em;
+            width: 5px;
+            height: 1em;
             background: #d4a373;
         }
 
-        /* Section Header with Title and Filter */
         .section-header {
             display: flex;
             justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
             align-items: center;
-            margin-bottom: 30px;
+            margin-bottom: 22px;
         }
 
         .section-header .section-title {
             margin-bottom: 0;
         }
 
-        /* Filter Buttons */
-        .filter-buttons {
-            font-size: 0.9em;
-        }
-
         .filter-btn {
             background: none;
             border: none;
-            color: #b7c195;
+            color: #c9b4a4;
             cursor: pointer;
-            font-family: Georgia, serif;
-            font-size: 1em;
-            padding: 0;
-            margin-right: 12px;
-            text-decoration: none;
+            font: inherit;
+            padding: 6px 0;
         }
 
-        .filter-btn:hover {
-            opacity: 0.7;
+        .filter-btn + .filter-btn {
+            margin-left: 16px;
         }
 
-        .filter-btn.active {
+        .filter-btn[aria-pressed="true"] {
+            color: #f1d3a9;
             text-decoration: underline;
-            font-weight: 600;
-            color: #b7c195;
+            text-underline-offset: 6px;
         }
 
-        .filter-separator {
-            margin: 0 6px;
-            color: #b7c195;
-        }
-
-        /* Publications */
         .publication {
-            margin-bottom: 30px;
-            padding: 24px;
+            padding: 24px 28px;
             background: #4a2828;
-            border: 1px solid transparent;
+            border: 1px solid #603939;
             border-radius: 8px;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
+            margin-bottom: 16px;
         }
 
-        .publication:hover {
-            border-color: #8b6b6b;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-            transform: translateY(-2px);
+        .pub-title, .questions h3 {
+            font-size: 1.16em;
+            line-height: 1.4;
+            color: #f5f0eb;
+            text-wrap: pretty;
         }
 
-        .publication::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #d4a373;
-            transition: width 0.4s ease;
-        }
-
-        .publication:hover::before {
-            width: 100%;
-        }
-
-        .pub-title {
-            font-size: 1.05em;
-            font-weight: 600;
-            margin-bottom: 6px;
+        .pub-authors, .pub-meta {
+            font-size: 0.94em;
             line-height: 1.5;
+            color: #cfb9ac;
+            margin-top: 6px;
+        }
+
+        .pub-authors strong {
             color: #f5f0eb;
         }
 
-        .pub-authors {
-            font-size: 0.92em;
-            color: #c9b4a4;
-            margin-bottom: 4px;
-        }
-
-        .pub-authors .me {
-            font-weight: 600;
-            color: #e8d7d0;
-        }
-
-        .pub-venue {
-            font-size: 0.92em;
-            color: #c9b4a4;
-            margin-bottom: 10px;
-        }
-
-        .pub-badge {
-            display: inline-block;
-            background: #d4a373;
-            color: #2a1515;
-            padding: 2px 8px;
-            font-size: 0.7em;
-            margin-left: 8px;
-            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-            text-decoration: none;
-        }
-
-        /* Expandable content on hover */
-        .pub-details {
-            max-height: 0;
-            overflow: hidden;
-            opacity: 0;
-            transition: max-height 0.4s ease, opacity 0.4s ease, margin-top 0.3s ease;
-            margin-top: 0;
-        }
-
-        .publication:hover .pub-details {
-            max-height: 300px;
-            opacity: 1;
-            margin-top: 16px;
-            padding-top: 16px;
-            border-top: 1px solid #6b4545;
-        }
-
-        .pub-description {
-            color: #c9b4a4;
-            line-height: 1.6;
-            margin-bottom: 12px;
-            font-size: 0.88em;
-        }
-
-        .pub-links {
+        .pub-meta {
             display: flex;
-            gap: 4px;
             flex-wrap: wrap;
-            font-size: 0.85em;
+            gap: 6px 16px;
+            color: #f1d3a9;
         }
 
-        .pub-links a {
-            text-decoration: underline;
-            transition: opacity 0.2s;
+        .pub-meta a {
+            color: #ced8af;
+            text-decoration-color: #9ca57f;
         }
 
-        .pub-links a:hover {
-            opacity: 0.6;
+        .pub-meta a:hover {
+            color: #eff5dd;
         }
 
-        .pub-links a::after {
-            content: '•';
-            margin-left: 8px;
-            margin-right: 4px;
-            color: #6b4545;
+        .pub-description, .questions p {
+            margin-top: 10px;
+            max-width: 86ch;
+            text-wrap: pretty;
         }
 
-        .pub-links a:last-child::after {
-            content: '';
+        .questions p + h3 {
+            margin-top: 24px;
         }
 
-        /* News/Events */
-        .event {
-            margin-bottom: 30px;
-            font-size: 0.95em;
-            color: #e8d7d0;
-        }
-
-        .event.hidden {
-            display: none;
-        }
-
-        .event-date {
-            font-weight: 600;
-            margin-right: 6px;
-            color: #d4a373;
-        }
-
-        .show-more {
+        .education-item span {
             display: inline-block;
-            margin-top: 20px;
-            font-size: 0.95em;
-            cursor: pointer;
-            color: #d4a373;
-        }
-
-        .show-more.hidden {
-            display: none;
-        }
-
-        /* Research Interests */
-        .interests {
-            font-size: 1em;
-            line-height: 1.8;
-            color: #e8d7d0;
-        }
-
-        /* Education */
-        .education-item {
-            margin-bottom: 25px;
-            font-size: 0.95em;
-            color: #e8d7d0;
-        }
-
-        .edu-institution {
-            font-weight: 600;
-            margin-bottom: 4px;
-            color: #f5f0eb;
+            margin-left: 12px;
+            color: #cfb9ac;
         }
 
         /* Music Section */
         .music-section {
-            margin-top: 80px;
+            margin-top: 56px;
             padding: 40px;
             background: #4a2828;
             border: 1px solid #6b4545;
@@ -493,7 +351,7 @@
 
         /* Footer */
         footer {
-            margin-top: 100px;
+            margin-top: 56px;
             padding-top: 40px;
             border-top: 1px solid #6b4545;
             font-size: 0.85em;
@@ -507,244 +365,153 @@
             margin-top: 20px;
         }
 
-        /* Responsive */
+        @media (max-width: 960px) {
+            body { padding: 42px 32px; }
+            .header { grid-template-columns: 26% 1fr; column-gap: 5%; }
+            .profile-photo { align-self: start; }
+            .links { gap: 6px 14px; }
+        }
+
         @media (max-width: 900px) {
-            body {
-                padding: 60px 30px;
-            }
+            body { padding: 32px 24px; }
+            .header { grid-template-columns: min(28%, 144px) 1fr; align-items: center; }
+            .profile-photo { grid-row: auto; }
+            .name { font-size: 2.6em; }
+            .bio { grid-column: 1 / -1; font-size: 1em; }
+            .section, .music-section, footer { margin-top: 40px; }
+            .publication { padding: 20px; }
+            .music-section { padding: 24px; }
+            .music-container { grid-template-columns: 1fr; margin-bottom: 0; }
+            .band-image-container { flex-direction: row; }
+            .band-image, .album-cover { width: calc(50% - 6px); }
+        }
 
-            .header {
-                grid-template-columns: 1fr;
-                gap: 50px;
-            }
-
-            .left-column {
-                position: static;
-            }
-
-            .profile-placeholder {
-                max-width: 250px;
-            }
-
-            .name {
-                font-size: 2em;
-            }
-
-            .chinese-name {
-                font-size: 1.6em;
-            }
-
-            .greeting {
-                font-size: 2em;
-            }
-
-            .music-container {
-                grid-template-columns: 1fr;
-            }
-
-            .band-image-container {
-                flex-direction: row;
-                gap: 12px;
-            }
-
-            .band-image,
-            .album-cover {
-                width: calc(50% - 6px);
-            }
+        @media (max-width: 520px) {
+            body { padding: 24px 18px; }
+            .header { grid-template-columns: 31% 1fr; gap: 22px 18px; }
+            .name { font-size: 2.25em; margin-bottom: 10px; }
+            .links { font-size: 0.88em; gap: 6px 12px; }
+            .links a { gap: 5px; }
+            .link-icon { width: 15px; height: 15px; }
+            .bio .lead { font-size: 1.42em; }
+            .section-title { font-size: 1.55em; gap: 10px; }
+            .section-header, .section-title { margin-bottom: 16px; }
+            .publication { padding: 18px 16px; }
+            .pub-title, .questions h3 { font-size: 1.1em; }
+            .pub-meta span { flex-basis: 100%; }
+            .education-item span { display: block; margin: 0; }
+            .music-section { padding: 18px 16px; }
         }
     </style>
 </head>
 <body>
-    <div class="header">
-        <!-- Left Column -->
-        <div class="left-column">
-            <img src="Mian.jpg" alt="Mian Wu" class="profile-photo">
-
+    <header class="header">
+        <img src="Mian.jpg" alt="Mian Wu" class="profile-photo" width="900" height="1200">
+        <div class="identity">
             <h1 class="name">Mian Wu</h1>
-            <div class="chinese-name">Modeling the World</div>
-
-            <div class="links">
-                <a href="https://x.com/MerlinNoth79247" target="_blank"><img src="X.svg" alt="X" class="link-icon">X/Twitter</a>
-                <a href="https://github.com/mianwu01" target="_blank"><img src="GitHub.svg" alt="GitHub" class="link-icon">GitHub</a>
-                <a href="https://scholar.google.com/citations?user=UH20kVIAAAAJ&hl" target="_blank"><img src="Google Scholar.svg" alt="Google Scholar" class="link-icon">Google Scholar</a>
-                <a href="mailto:tuboushuu@gmail.com"><img src="Email.svg" alt="Email" class="link-icon">Email</a>
-                <a href="Mian_CV.pdf" target="_blank"><img src="CV.svg" alt="CV" class="link-icon">CV</a>
-            </div>
+            <nav class="links" aria-label="Contact and profiles">
+                <a href="mailto:tuboushuu@gmail.com"><img src="Email.svg" alt="" class="link-icon">Email</a>
+                <a href="Mian_CV.pdf" target="_blank"><img src="CV.svg" alt="" class="link-icon">CV</a>
+                <a href="https://scholar.google.com/citations?user=UH20kVIAAAAJ&amp;hl=en" target="_blank"><img src="Google Scholar.svg" alt="" class="link-icon">Google Scholar</a>
+                <a href="https://github.com/mianwu01" target="_blank"><img src="GitHub.svg" alt="" class="link-icon">GitHub</a>
+                <a href="https://x.com/MerlinNoth79247" target="_blank"><img src="X.svg" alt="" class="link-icon">X/Twitter</a>
+            </nav>
         </div>
-
-        <!-- Right Column -->
-        <div class="right-column">
-            <div class="greeting">About</div>
-
-            <div class="bio">
-                I'm a senior undergraduate student majoring in Electrical and Computer Engineering at <a href="https://en.sjtu.edu.cn/" target="_blank">Shanghai Jiao Tong University</a>. I was a visiting student and a member of the <a href="https://rail.eecs.berkeley.edu/" target="_blank">Robotic Artificial Intelligence and Learning Lab</a> at <a href="https://www.berkeley.edu/" target="_blank">UC Berkeley</a>, advised by <a href="https://people.eecs.berkeley.edu/~svlevine/" target="_blank">Sergey Levine</a>. I currently work closely with <a href="https://www.sewonmin.com/" target="_blank">Sewon Min</a> and <a href="https://aviralkumar2907.github.io/" target="_blank">Aviral Kumar</a>.
-            </div>
-
-            <div class="bio">
-                My recent research centers on scalable reinforcement learning with large language models and vision-language models. I am particularly interested in developing RL methods that improve the reasoning capabilities of agents and generalize to more complex free-form generation tasks.
-            </div>
+        <div class="bio">
+            <p class="lead">How does pretraining shape what an agent can learn next?</p>
+            <p>A model that struggles to write a working program may still know how to repair it after a test fails. I study how language and embodied agents use skills like this to learn from feedback and demonstrations. I’m especially interested in skills that barely affect the first attempt but change how quickly an agent improves.</p>
+            <p>I’m a researcher in the DELTA Lab at Shanghai Innovation Institute, advised by <a href="https://yikang-li.github.io/">Yikang Li</a>. I also work with <a href="https://www.sewonmin.com/">Sewon Min</a> and <a href="https://aviralkumar2907.github.io/">Aviral Kumar</a> on code generation and with <a href="https://stat.illinois.edu/directory/profile/yujiaz">Yujia Zheng</a> on agent memory. Previously, I was a visiting student in <a href="https://people.eecs.berkeley.edu/~svlevine/">Sergey Levine</a>’s <a href="https://rail.eecs.berkeley.edu/">RAIL Lab</a> at UC Berkeley.</p>
         </div>
-    </div>
+    </header>
 
-    <!-- Research Section -->
-    <div class="section">
-        <div class="section-header">
-            <h2 class="section-title">Research</h2>
-            <div class="filter-buttons">
-                <button class="filter-btn active" data-filter="selected">Selected</button>
-                <span class="filter-separator">|</span>
-                <button class="filter-btn" data-filter="all">All</button>
-            </div>
-        </div>
-
-        <div id="publications">
-            <!-- Chain-of-Frames Paper -->
-            <div class="publication" data-selected="true">
-                <div class="pub-title">Can Video Models Reason Step-by-Step? The Autoregressive Paradigm for Chain-of-Frames</div>
-                <div class="pub-authors"><span class="me">Mian Wu*</span>, Bingda Tang*, Disen Lan, Harold Chen</div>
-                <div class="pub-venue">Submitted to CVPR, 2027</div>
-
-                <div class="pub-details">
-                    <div class="pub-description">
-                        We develop an autoregressive video reasoning framework with on-policy correction, training models to recover from errors in their own generated trajectories rather than solely imitating expert demonstrations. The approach improves long-horizon visual reasoning, reduces error accumulation, and enables more reliable recovery from intermediate mistakes.
-                    </div>
+    <main>
+        <section class="section" aria-labelledby="research">
+            <div class="section-header">
+                <h2 class="section-title" id="research">Research</h2>
+                <div class="filter-buttons" role="group" aria-label="Filter publications" hidden>
+                    <button class="filter-btn" data-filter="selected" aria-pressed="true" aria-controls="publications">Selected</button>
+                    <button class="filter-btn" data-filter="all" aria-pressed="false" aria-controls="publications">All</button>
                 </div>
             </div>
 
-            <!-- Causal Memory Paper -->
-            <div class="publication" data-selected="true">
-                <div class="pub-title">Causal Memory for LLM Agents</div>
-                <div class="pub-authors"><span class="me">Mian Wu</span>, Yujia Zheng</div>
-                <div class="pub-venue">Submitted to CLeaR, 2027</div>
-
-                <div class="pub-details">
-                    <div class="pub-description">
-                        We formalize an LLM agent's memory as a temporal causal structure over its past records, recovered from execution logs with causal discovery, to select the records a decision needs and trace the sources it relied on.
+            <div id="publications">
+                <article class="publication" data-selected="true" id="esi">
+                    <h3 class="pub-title">Beyond the Sampling Frontier: From Evolutionary Discoveries to Generalizable Capability</h3>
+                    <p class="pub-authors"><strong>Mian Wu</strong>, Harman Singh, Boxue Yang, Kurt Keutzer, Aviral Kumar, Sewon Min</p>
+                    <div class="pub-meta">
+                        <span>EvoRobust Workshop at NeurIPS 2026</span>
+                        <a href="https://openreview.net/forum?id=T3OB2Vti5c" target="_blank">Paper</a>
                     </div>
-                </div>
-            </div>
+                    <p class="pub-description">Our evolutionary search used test results to revise and recombine programs, finding solutions even when every initial attempt failed. Training on those solutions helped the model solve new problems without search.</p>
+                </article>
 
-            <!-- Agent Swarms Paper -->
-            <div class="publication" data-selected="false">
-                <div class="pub-title">Full Visibility Makes Agent Swarms Converge Early and Spread Overfitted Code</div>
-                <div class="pub-authors">Xiaoyang Cao*, Yanlong Liu*, <span class="me">Mian Wu*</span>, Xuan Jiang, Yanchen Liu, Ao Qu, Sraavya Sambara, Yuhan Tang, Awad Abdelhalim, Jinhua Zhao, Paul Pu Liang, Michiel Bakker</div>
-                <div class="pub-venue">Submitted to AAAI 2027 WMAC Workshop</div>
-
-                <div class="pub-details">
-                    <div class="pub-description">
-                        We show that a shared leaderboard makes swarms of 32 LLM coding agents converge on one program lineage about twice as fast as a three-peer follow graph and spreads test-case-overfitted code, ranking first of six conditions on the agents' own grader and fourth on the official ALE-Bench judge.
-                    </div>
-                </div>
-            </div>
-
-            <!-- ESI Paper -->
-            <div class="publication" data-selected="false">
-                <div class="pub-title">Beyond the Sampling Frontier: From Evolutionary Discoveries to Generalizable Capability</div>
-                <div class="pub-authors"><span class="me">Mian Wu</span>, Harman Singh, Boxue Yang, Kurt Keutzer, Aviral Kumar, Sewon Min</div>
-                <div class="pub-venue">NeurIPS 2026 EvoRobust Workshop</div>
-
-                <div class="pub-details">
-                    <div class="pub-description">
-                        We propose Evolutionary Self-Improvement (ESI), which runs verifier-guided evolutionary search on training problems the model cannot solve by sampling and fine-tunes the same model on the discovered programs, improving direct generation on unseen hard competitive-programming problems beyond sampling-based self-training.
-                    </div>
-                </div>
-            </div>
-
-            <!-- RLAC Paper -->
-            <div class="publication" data-selected="false">
-                <div class="pub-title">RLAC: Reinforcement Learning with Adversarial Critic for Free-Form Generation Tasks</div>
-                <div class="pub-authors"><span class="me">Mian Wu</span>, Gavin Zhang, Sewon Min, Sergey Levine, Aviral Kumar</div>
-                <div class="pub-venue">ICLR, 2026</div>
-
-                <div class="pub-details">
-                    <div class="pub-description">
-                        We propose a post-training methodology for improving language models on open-ended generation tasks. Instead of relying on static reward models, RLAC trains a dynamic LLM critic alongside the generator using adversarial gameplay. The critic identifies the most likely failure modes which are then validated externally, adapting as the generator improves. We demonstrate improvements in factual accuracy for text generation and correctness for code generation across multiple benchmarks.
-                    </div>
-                    <div class="pub-links">
+                <article class="publication" data-selected="true" id="rlac">
+                    <h3 class="pub-title">RLAC: Reinforcement Learning with Adversarial Critic for Free-Form Generation Tasks</h3>
+                    <p class="pub-authors"><strong>Mian Wu</strong>, Gavin Zhang, Sewon Min, Sergey Levine, Aviral Kumar</p>
+                    <div class="pub-meta">
+                        <span>ICLR 2026</span>
                         <a href="https://arxiv.org/abs/2511.01758" target="_blank">Paper</a>
                         <a href="https://mianwu01.github.io/RLAC_website/" target="_blank">Project</a>
                     </div>
-                </div>
-            </div>
+                    <p class="pub-description">I designed a critic that learns alongside the generator to flag a suspect claim in a biography or propose a test that might expose a bug. Checking these likely errors improved factual accuracy and code correctness with fewer external checks.</p>
+                </article>
 
-            <!-- VidMan Paper -->
-            <div class="publication" data-selected="false">
-                <div class="pub-title">Goal-Driven Reward by Video Diffusion Models for Reinforcement Learning</div>
-                <div class="pub-authors">Qi Wang*, <span class="me">Mian Wu*</span>, Yuyang Zhang*, Mingqi Yuan, Wenyao Zhang, Haoxiang You, Yunbo Wang, Xin Jin, Xiaokang Yang, Wenjun Zeng</div>
-                <div class="pub-venue">CVPR, 2026</div>
-
-                <div class="pub-details">
-                    <div class="pub-description">
-                        We introduce a demo-free reward framework that leverages pretrained video diffusion models to generate goal-conditioned reward signals for RL agents, eliminating the need for hand-crafted reward design or expert demonstrations.
-                    </div>
-                    <div class="pub-links">
-                        <a href="http://arxiv.org/abs/2512.00961" target="_blank">Paper</a>
+                <article class="publication" data-selected="true" id="genreward">
+                    <h3 class="pub-title">Goal-Driven Reward by Video Diffusion Models for Reinforcement Learning</h3>
+                    <p class="pub-authors">Qi Wang*, <strong>Mian Wu*</strong>, Yuyang Zhang*, Mingqi Yuan, Wenyao Zhang, Haoxiang You, Yunbo Wang, Xin Jin, Xiaokang Yang, Wenjun Zeng</p>
+                    <div class="pub-meta">
+                        <span>CVPR 2026</span>
+                        <a href="https://arxiv.org/abs/2512.00961" target="_blank">Paper</a>
                         <a href="https://qiwang067.github.io/genreward" target="_blank">Project</a>
                     </div>
-                </div>
+                    <p class="pub-description">A robot can mimic a reach in a video without grasping the object. I added a reward to GenReward that uses the robot’s own experience to estimate whether its actions will lead to the goal shown in a generated video.</p>
+                </article>
+
+                <article class="publication" data-selected="false" id="chain-of-frames">
+                    <h3 class="pub-title">Can Video Models Reason Step-by-Step? The Autoregressive Paradigm for Chain-of-Frames</h3>
+                    <p class="pub-authors"><strong>Mian Wu*</strong>, Bingda Tang*, Disen Lan, Harold Chen</p>
+                    <div class="pub-meta">
+                        <span>Under review at CVPR 2027</span>
+                    </div>
+                    <p class="pub-description">We train a video model to recover from mistakes in the frames it generates. The model learns to backtrack, revise its plan, and decide when to stop.</p>
+                </article>
+
+                <article class="publication" data-selected="false" id="causal-memory">
+                    <h3 class="pub-title">Causal Memory for LLM Agents</h3>
+                    <p class="pub-authors"><strong>Mian Wu</strong>, Yujia Zheng</p>
+                    <div class="pub-meta">
+                        <span>Under review at CLeaR 2027</span>
+                        <a href="https://mianwu01.github.io/causalmemory/" target="_blank">Interactive demo</a>
+                    </div>
+                    <p class="pub-description">Which parts of its history does an agent need to make a decision? We use causal discovery on execution logs to select relevant records and trace a decision back to the observations and actions it relied on.</p>
+                </article>
+
+                <article class="publication" data-selected="false" id="agent-swarms">
+                    <h3 class="pub-title">Full Visibility Makes Agent Swarms Converge Prematurely</h3>
+                    <p class="pub-authors">Xiaoyang Cao*, Yanlong Liu*, Xuan Jiang, Ao Qu, Sraavya Sambara, <strong>Mian Wu</strong>, Yanchen Liu, Yuhan Tang, Awad Abdelhalim, Jinhua Zhao, Paul Pu Liang, Michiel A. Bakker</p>
+                    <div class="pub-meta">
+                        <span>WMAC Workshop at AAAI 2027</span>
+                        <a href="https://arxiv.org/abs/2612.10221" target="_blank">Paper</a>
+                    </div>
+                    <p class="pub-description">When 32 coding agents could see every other agent’s work, they quickly copied the same promising program, including code that overfit the tests. Limiting each agent’s view to a few peers kept more solutions in play and improved performance on held-out tests.</p>
+                </article>
             </div>
-        </div>
-        <div class="note">* Equal contribution</div>
-    </div>
+            <p class="note">* Equal contribution</p>
+        </section>
 
-    <!-- Events Section -->
-    <!-- Temporarily hidden
-    <div class="section">
-        <h2 class="section-title">Events</h2>
+        <section class="section questions" aria-labelledby="questions">
+            <h2 class="section-title" id="questions">Current questions</h2>
+            <h3>What should a robot try after watching a demonstration?</h3>
+            <p>A video can show someone tightening their grip on a cup while hiding the slight slip that prompted it. I want to understand how a robot can use what it sees to decide which interactions will reveal why the grasp worked.</p>
+            <h3>Can a better first attempt make it harder to learn from a mistake?</h3>
+            <p>In my work on test-time training, I’ve seen agents retain a skill but stop using it after repeated success. I’m studying how to preserve the exploration strategies that help them learn when the task changes.</p>
+        </section>
 
-        <div id="events">
-            <div class="event">
-                <span class="event-date">Nov, 2024</span>
-                Paper accepted to NeurIPS 2024.
-            </div>
-
-            <div class="event">
-                <span class="event-date">Oct, 2024</span>
-                <a href="#">Invited talk</a> at Stanford University on "Your Talk Topic".
-            </div>
-
-            <div class="event">
-                <span class="event-date">Sep, 2024</span>
-                Started new position as Research Scientist at [Company/Institution].
-            </div>
-
-            <div class="event hidden">
-                <span class="event-date">Aug, 2024</span>
-                Released open-source project with 1K+ stars.
-            </div>
-
-            <div class="event hidden">
-                <span class="event-date">Jul, 2024</span>
-                Attended ICML 2024 in Vienna.
-            </div>
-
-            <div class="event hidden">
-                <span class="event-date">Jun, 2024</span>
-                Paper accepted to CVPR 2024.
-            </div>
-        </div>
-
-        <a href="#" class="show-more" id="show-more-events">Earlier events...</a>
-    </div>
-    -->
-
-    <!-- Research Interests -->
-    <div class="section">
-        <h2 class="section-title">Research Interests</h2>
-        <div class="interests">
-            Machine Learning, Natural Language Processing, Computer Vision, AI Safety, Reinforcement Learning
-        </div>
-    </div>
-
-    <!-- Education -->
-    <div class="section">
-        <h2 class="section-title">Education</h2>
-
-        <div class="education-item">
-            <div class="edu-institution">B.S. in Electrical and Computer Engineering, Shanghai Jiao Tong University</div>
-            <div>2021 - 2024, 2025 - 2026</div>
-        </div>
-    </div>
+        <section class="section" aria-labelledby="education">
+            <h2 class="section-title" id="education">Education</h2>
+            <p class="education-item"><a href="https://en.sjtu.edu.cn/">Shanghai Jiao Tong University</a> · B.E. in Electrical and Computer Engineering <span>2021–2026</span></p>
+        </section>
+    </main>
 
     <!-- Music Section -->
     <div class="music-section">
@@ -774,7 +541,7 @@
     </div>
 
     <footer>
-        © 2026 Mian Wu. Last updated: November 2026
+        © 2026 Mian Wu. Last updated: December 2026
     </footer>
 
     <script>
@@ -837,47 +604,25 @@
         // Load data when page loads
         loadBandsData();
 
-        // Publication filter
-        const filterBtns = document.querySelectorAll('.filter-btn');
+        // Keep all papers accessible when JavaScript is disabled.
+        const filters = document.querySelector('.filter-buttons');
+        const filterButtons = filters.querySelectorAll('button');
         const publications = document.querySelectorAll('.publication');
 
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', function() {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-
-                const filter = this.dataset.filter;
-
-                publications.forEach(pub => {
-                    if (filter === 'all') {
-                        pub.style.display = 'block';
-                    } else if (filter === 'selected') {
-                        pub.style.display = pub.dataset.selected === 'true' ? 'block' : 'none';
-                    }
-                });
-            });
-        });
-
-        // Show more events
-        const showMoreBtn = document.getElementById('show-more-events');
-        const events = document.querySelectorAll('.event');
-
-        if (showMoreBtn) {
-            showMoreBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                events.forEach(event => {
-                    event.classList.remove('hidden');
-                });
-                this.classList.add('hidden');
-            });
+        function showPapers(filter) {
+            for (const button of filterButtons) {
+                button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+            }
+            for (const paper of publications) {
+                paper.hidden = filter === 'selected' && paper.dataset.selected !== 'true';
+            }
         }
 
-        // Initialize - show only selected publications
-        publications.forEach(pub => {
-            if (pub.dataset.selected !== 'true') {
-                pub.style.display = 'none';
-            }
-        });
+        for (const button of filterButtons) {
+            button.addEventListener('click', () => showPapers(button.dataset.filter));
+        }
+        showPapers('selected');
+        filters.hidden = false;
     </script>
 </body>
 </html>
